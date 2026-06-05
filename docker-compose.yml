@@ -1,0 +1,20 @@
+version: "3.8"
+
+services:
+  langflow:
+    image: langflowai/langflow:1.7.1
+    ports:
+      - "7860:7860"
+    volumes:
+      - ./flows:/app/flows
+      - ./components:/app/custom_components
+      - langflow_data:/app/data
+    env_file:
+      - .env
+    environment:
+      - LANGFLOW_AUTO_LOGIN=true
+      - LANGFLOW_CUSTOM_COMPONENT_PATH=/app/custom_components
+    restart: unless-stopped
+
+volumes:
+  langflow_data:
